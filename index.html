@@ -1,706 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8" />
+<title>Vantage Fit — Train with proof, not guesswork</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  :root {
+    --ink: #14181A;
+    --bone: #F3EFE7;
+    --moss: #3F5142;
+    --moss-soft: #E4E9E1;
+    --brass: #B9925A;
+    --stone: #8B8F87;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bone); color: var(--ink); font-family: 'Inter', sans-serif; line-height: 1.5; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .display { font-family: 'Fraunces', serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  button { font-family: inherit; cursor: pointer; }
 
-    <title>FITX - Premium Fitness</title>
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 6%; transition: padding .4s ease, background .4s ease, box-shadow .4s ease;
+  }
+  .nav.scrolled { padding: 12px 6%; background: rgba(243,239,231,0.92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(20,24,26,.08); }
+  .logo { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 32px; font-size: 14px; }
+  .nav-links a { position: relative; padding-bottom: 4px; }
+  .nav-links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--ink); transition: width .3s ease; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { border: 1px solid var(--ink); border-radius: 999px; padding: 9px 20px; font-size: 13px; transition: background .3s ease, color .3s ease; }
+  .nav-cta:hover { background: var(--ink); color: var(--bone); }
+  @media (max-width: 860px) { .nav-links { display: none; } }
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+  /* HERO */
+  .hero { padding: 70px 6% 50px; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; min-height: 74vh; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--moss); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--moss); }
+  .hero h1 { font-size: clamp(38px, 5.2vw, 70px); font-weight: 600; line-height: 1.03; letter-spacing: -.02em; margin: 0 0 20px; }
+  .hero h1 em { font-style: italic; font-weight: 500; color: var(--moss); }
+  .hero p.lead { font-size: 17px; color: #43473f; max-width: 460px; margin-bottom: 30px; }
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary { background: var(--ink); color: var(--bone); border: none; border-radius: 999px; padding: 15px 28px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; transition: transform .25s ease, background .25s ease; }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--moss); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 15px 4px; border-bottom: 1px solid transparent; transition: border-color .25s ease; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .hero-visual { background: var(--ink); border-radius: 26px; padding: 36px 30px; color: var(--bone); }
+  .hero-visual .stat-row { display: flex; justify-content: space-between; margin-top: 26px; }
+  .hero-visual .stat b { font-family: 'Fraunces', serif; font-size: 26px; display: block; }
+  .hero-visual .stat span { font-size: 10.5px; color: #9CA79B; text-transform: uppercase; letter-spacing: .08em; }
+  .pulse-line { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.4s ease forwards; }
+  .bar-rise { transform-origin: bottom; transform: scaleY(0); animation: rise .5s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes rise { to { transform: scaleY(1); } }
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  /* TRUST BAR */
+  .trust-bar { max-width: 1240px; margin: 0 auto; padding: 30px 6%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; border-top: 1px solid rgba(20,24,26,.1); border-bottom: 1px solid rgba(20,24,26,.1); }
+  .trust-bar .item { text-align: center; flex: 1; min-width: 140px; }
+  .trust-bar .item b { font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: var(--moss); display: block; }
+  .trust-bar .item span { font-size: 11.5px; color: var(--stone); text-transform: uppercase; letter-spacing: .06em; }
 
-    <!-- AOS -->
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css"
-          rel="stylesheet">
+  section { max-width: 1240px; margin: 0 auto; padding: 90px 6%; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; gap: 24px; flex-wrap: wrap; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.01em; margin: 0; }
+  .section-head p { color: var(--stone); max-width: 420px; font-size: 15px; }
 
-    <!-- CSS -->
-    <link rel="stylesheet"
-          href="style.css">
+  /* PROGRAMS */
+  .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(20,24,26,.1); border: 1px solid rgba(20,24,26,.1); }
+  .program-card { background: var(--bone); padding: 34px 28px; transition: background .35s ease, transform .35s ease; }
+  .program-card:hover { background: var(--ink); color: var(--bone); transform: translateY(-2px); }
+  .program-card .tag { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--brass); text-transform: uppercase; letter-spacing: .08em; }
+  .program-card h3 { font-family: 'Fraunces', serif; font-size: 21px; margin: 12px 0 8px; font-weight: 600; }
+  .program-card p { font-size: 13.5px; color: var(--stone); margin: 0; }
+  .program-card:hover p { color: #C7CCC3; }
 
+  /* HOW IT WORKS */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .step-card { padding: 8px 0; }
+  .step-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--brass); margin-bottom: 14px; }
+  .step-card h3 { font-family: 'Fraunces', serif; font-size: 22px; margin: 0 0 10px; }
+  .step-card p { font-size: 14px; color: var(--stone); }
+
+  /* TRANSFORM */
+  .panel-dark { background: var(--ink); color: var(--bone); border-radius: 28px; }
+  .panel-dark .section-head p { color: #9CA79B; }
+  .transform-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .compare { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; cursor: ew-resize; user-select: none; }
+  .compare .before, .compare .after { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .compare .before { background: linear-gradient(160deg, #3F5142, #202A22); color: #E4E9E1; }
+  .compare .after { background: linear-gradient(160deg, #B9925A, #7C6136); color: #14181A; clip-path: inset(0 0 0 var(--split, 50%)); }
+  .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; background: var(--bone); }
+  .compare .handle::after { content: '↔'; position: absolute; top: 50%; transform: translate(-50%,-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--bone); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .transform-copy .month-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--brass); }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .testi-card { background: #fff; border: 1px solid rgba(20,24,26,.1); border-radius: 16px; padding: 26px; }
+  .testi-card p { font-size: 14.5px; font-style: italic; color: #33372f; margin: 0 0 16px; }
+  .testi-card .who { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--moss); }
+
+  /* CTA */
+  .cta-band { background: var(--moss); color: var(--bone); border-radius: 28px; padding: 60px 6%; text-align: center; }
+  .cta-band h2 { font-family: 'Fraunces', serif; font-size: clamp(28px, 3.6vw, 42px); margin: 0 0 14px; }
+  .cta-band p { color: #D9E0D6; margin: 0 0 28px; }
+  .cta-band .btn-primary { background: var(--bone); color: var(--ink); }
+  .cta-band .btn-primary:hover { background: var(--brass); color: var(--bone); }
+
+  footer { padding: 50px 6% 34px; background: var(--ink); color: #9CA79B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; font-size: 13px; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16,.8,.24,1), transform .8s cubic-bezier(.16,.8,.24,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .programs-grid { grid-template-columns: repeat(2,1fr); }
+    .steps, .testi-grid { grid-template-columns: 1fr; }
+    .transform-wrap { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-
 <body>
 
-<!-- ========================= -->
-<!-- PRELOADER -->
-<!-- ========================= -->
+<nav class="nav" id="nav">
+  <div class="logo display">Vantage&nbsp;Fit</div>
+  <div class="nav-links">
+    <a href="#programs">Programs</a>
+    <a href="#how">How it works</a>
+    <a href="#transform">Transformations</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+  <a href="#cta" class="nav-cta">Get my plan</a>
+</nav>
 
-<div class="loader">
-
-    <div class="ring"></div>
-
-</div>
-
-<!-- ========================= -->
-<!-- HEADER -->
-<!-- ========================= -->
-
-<header>
-
-    <div class="logo">
-
-        FIT<span>X</span>
-
+<header class="hero">
+  <div class="reveal">
+    <div class="eyebrow">Training · Nutrition · Progress</div>
+    <h1 class="display">Train with proof,<br/>not <em>guesswork</em>.</h1>
+    <p class="lead">A personalised programme built from your body, your schedule, and your goal — backed by exercise science, tracked with real data, and never a copy-paste plan.</p>
+    <div class="cta-row">
+      <a href="#cta" class="btn-primary">Get my personalised plan →</a>
+      <a href="#programs" class="btn-ghost">Browse programmes ⌄</a>
     </div>
-
-    <nav>
-
-        <ul>
-
-            <li><a href="#home">Home</a></li>
-
-            <li><a href="#about">About</a></li>
-
-            <li><a href="#programs">Programs</a></li>
-
-            <li><a href="#trainers">Trainers</a></li>
-
-            <li><a href="#pricing">Pricing</a></li>
-
-            <li><a href="#contact">Contact</a></li>
-
-        </ul>
-
-    </nav>
-
-    <div class="menu">
-
-        <i class="fa-solid fa-bars"></i>
-
+  </div>
+  <div class="reveal hero-visual">
+    <svg viewBox="0 0 400 90" width="100%" height="auto">
+      <polyline points="0,45 50,45 60,15 72,75 85,30 100,45 150,45" stroke="#B9925A" stroke-width="2" fill="none" class="pulse-line"/>
+      <rect x="170" y="55" width="14" height="35" fill="#3F5142" class="bar-rise" style="animation-delay:.9s"/>
+      <rect x="195" y="40" width="14" height="50" fill="#3F5142" class="bar-rise" style="animation-delay:.96s"/>
+      <rect x="220" y="50" width="14" height="40" fill="#3F5142" class="bar-rise" style="animation-delay:1.02s"/>
+      <rect x="245" y="30" width="14" height="60" fill="#3F5142" class="bar-rise" style="animation-delay:1.08s"/>
+      <rect x="270" y="20" width="14" height="70" fill="#3F5142" class="bar-rise" style="animation-delay:1.14s"/>
+      <rect x="295" y="10" width="14" height="80" fill="#B9925A" class="bar-rise" style="animation-delay:1.2s"/>
+    </svg>
+    <div class="stat-row mono">
+      <div class="stat"><b>92%</b><span>Adherence, wk 12</span></div>
+      <div class="stat"><b>+6.4kg</b><span>Lean mass, 90 days</span></div>
+      <div class="stat"><b>142</b><span>Day streak</span></div>
     </div>
-
+  </div>
 </header>
 
-<!-- ========================= -->
-<!-- HERO -->
-<!-- ========================= -->
+<div class="trust-bar reveal mono">
+  <div class="item"><b>9</b><span>Training programmes</span></div>
+  <div class="item"><b>1,200+</b><span>Active members</span></div>
+  <div class="item"><b>30+</b><span>Foods in nutrition tool</span></div>
+  <div class="item"><b>4.8/5</b><span>Average review</span></div>
+</div>
 
-<section class="hero"
-         id="home">
+<section id="programs">
+  <div class="section-head reveal">
+    <h2 class="display">Nine programmes. One method.</h2>
+    <p>Every plan is built on the same evidence base — progressive overload, recovery, and nutrition matched to your goal.</p>
+  </div>
+  <div class="programs-grid reveal">
+    <div class="program-card"><div class="tag">Hypertrophy</div><h3>Muscle Building</h3><p>Progressive overload structured around your split of choice.</p></div>
+    <div class="program-card"><div class="tag">Fat Loss</div><h3>Cutting</h3><p>Preserve strength while running a sustainable deficit.</p></div>
+    <div class="program-card"><div class="tag">Controlled Surplus</div><h3>Lean Bulking</h3><p>Add size with minimal fat gain, tracked weekly.</p></div>
+    <div class="program-card"><div class="tag">Strength</div><h3>Powerlifting</h3><p>Squat, bench, deadlift programming built on periodisation.</p></div>
+    <div class="program-card"><div class="tag">Bodyweight</div><h3>Calisthenics</h3><p>Push toward your first pull-up, dip, and muscle-up.</p></div>
+    <div class="program-card"><div class="tag">Conditioning</div><h3>Cardio</h3><p>LISS and HIIT protocols for engine and recovery.</p></div>
+    <div class="program-card"><div class="tag">Core & Control</div><h3>Pilates</h3><p>Low-impact strength through controlled movement.</p></div>
+    <div class="program-card"><div class="tag">Dance Cardio</div><h3>Zumba</h3><p>Rhythm-led sessions that don't feel like training.</p></div>
+    <div class="program-card"><div class="tag">Recovery</div><h3>Meditation & Stretching</h3><p>Mobility and stillness work for the nervous system.</p></div>
+  </div>
+</section>
 
-    <video autoplay
-           muted
-           loop>
+<section id="how">
+  <div class="section-head reveal">
+    <h2 class="display">Three steps, no fluff.</h2>
+    <p>From sign-up to a working plan takes less than five minutes.</p>
+  </div>
+  <div class="steps reveal">
+    <div class="step-card"><div class="step-num">01</div><h3 class="display">Tell us your goal</h3><p>Height, weight, schedule, equipment, and what you're training for.</p></div>
+    <div class="step-card"><div class="step-num">02</div><h3 class="display">Get a real plan</h3><p>A split, a weekly workout, and exact calorie/macro targets — calculated, not guessed.</p></div>
+    <div class="step-card"><div class="step-num">03</div><h3 class="display">Track and adjust</h3><p>Log food, check in daily, upload progress photos, and let the plan evolve with you.</p></div>
+  </div>
+</section>
 
-        <source src="videos/gym.mp4"
-                type="video/mp4">
-
-    </video>
-
-    <div class="overlay"></div>
-
-    <div class="hero-content">
-
-        <h1>
-
-            TRANSFORM YOUR BODY
-
-        </h1>
-
-        <h2>
-
-            BUILD YOUR LEGACY
-
-        </h2>
-
-        <p>
-
-            Personalized workout plans, nutrition coaching,
-            AI powered progress tracking and elite trainers.
-
-        </p>
-
-        <div class="buttons">
-
-            <a href="#pricing"
-               class="btn">
-
-                Start Today
-
-            </a>
-
-            <a href="#about"
-               class="btn-outline">
-
-                Learn More
-
-            </a>
-
-        </div>
-
+<section id="transform" class="panel-dark">
+  <div class="section-head reveal">
+    <h2 class="display">See the change, not just the number.</h2>
+    <p>Upload a photo on day one and again at three months. Drag to compare.</p>
+  </div>
+  <div class="transform-wrap reveal">
+    <div class="compare" id="compare">
+      <div class="before"><span>DAY 1</span></div>
+      <div class="after"><span>WEEK 12</span></div>
+      <div class="handle"></div>
     </div>
-
-    <div class="floating-card">
-
-        <h3>10K+</h3>
-
-        <span>Happy Members</span>
-
+    <div class="transform-copy">
+      <div class="month-label">Client · Cutting Programme</div>
+      <h3 class="display" style="font-size:30px; margin:10px 0 16px;">"The plan changed weekly as my weigh-ins came in — it never felt static."</h3>
+      <p style="color:#9CA79B; font-size:14.5px; max-width:420px;">Every transformation is opt-in. Clients choose whether their before/after appears publicly, and can remove it at any time.</p>
     </div>
-
+  </div>
 </section>
 
-<!-- ========================= -->
-<!-- STATS -->
-<!-- ========================= -->
-
-<section class="stats">
-
-    <div class="stat">
-
-        <h2 class="counter"
-            data-target="15000">0</h2>
-
-        <p>Members</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h2 class="counter"
-            data-target="500">0</h2>
-
-        <p>Workout Plans</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h2 class="counter"
-            data-target="98">0</h2>
-
-        <p>Success Rate</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h2 class="counter"
-            data-target="25">0</h2>
-
-        <p>Professional Trainers</p>
-
-    </div>
-
+<section id="reviews">
+  <div class="section-head reveal">
+    <h2 class="display">What members say.</h2>
+    <p>Real feedback from people mid-programme.</p>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card"><p>"First plan that actually adjusted when I told it I only had 3 days a week. No more forcing a 5-day split into my life."</p><div class="who">— Ananya R., Cutting</div></div>
+    <div class="testi-card"><p>"The macro targets were spot on for my weight. Down 6kg in 10 weeks without feeling starved."</p><div class="who">— Rohan K., Lean Bulk</div></div>
+    <div class="testi-card"><p>"Streak feature is oddly motivating. I have not missed a check-in in 47 days."</p><div class="who">— Priya M., Calisthenics</div></div>
+  </div>
 </section>
 
-<!-- ========================= -->
-<!-- ABOUT -->
-<!-- ========================= -->
-
-<section class="about"
-         id="about">
-
-<div class="container">
-
-<div class="left"
-     data-aos="fade-right">
-
-<img src="images/about.jpg">
-
-</div>
-
-<div class="right"
-     data-aos="fade-left">
-
-<h5>
-
-ABOUT US
-
-</h5>
-
-<h2>
-
-WE CREATE CHAMPIONS
-
-</h2>
-
-<p>
-
-Our mission is to help every person become
-the strongest version of themselves through
-science-based training, nutrition, and AI coaching.
-
-</p>
-
-<div class="features">
-
-<div>
-
-<i class="fa-solid fa-dumbbell"></i>
-
-<h4>
-
-Strength Training
-
-</h4>
-
-</div>
-
-<div>
-
-<i class="fa-solid fa-heart-pulse"></i>
-
-<h4>
-
-Cardio
-
-</h4>
-
-</div>
-
-<div>
-
-<i class="fa-solid fa-bowl-food"></i>
-
-<h4>
-
-Nutrition
-
-</h4>
-
-</div>
-
-<div>
-
-<i class="fa-solid fa-brain"></i>
-
-<h4>
-
-Mindset
-
-</h4>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
+<section id="cta">
+  <div class="cta-band reveal">
+    <h2>Ready to train with a real plan?</h2>
+    <p>Takes under five minutes. No credit card required to start.</p>
+    <a href="#" class="btn-primary">Get my personalised plan →</a>
+  </div>
 </section>
-
-<!-- ========================= -->
-<!-- PROGRAMS -->
-<!-- ========================= -->
-
-<section class="programs"
-         id="programs">
-
-<h2>
-
-OUR PROGRAMS
-
-</h2>
-
-<div class="cards">
-
-<div class="card">
-
-<i class="fa-solid fa-fire"></i>
-
-<h3>
-
-Fat Loss
-
-</h3>
-
-<p>
-
-Burn calories and become lean.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-dumbbell"></i>
-
-<h3>
-
-Muscle Building
-
-</h3>
-
-<p>
-
-Gain lean muscle naturally.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-person-running"></i>
-
-<h3>
-
-Cardio
-
-</h3>
-
-<p>
-
-Improve endurance and health.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<i class="fa-solid fa-child-reaching"></i>
-
-<h3>
-
-Yoga
-
-</h3>
-
-<p>
-
-Increase flexibility and balance.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ========================= -->
-<!-- BMI -->
-<!-- ========================= -->
-
-<section class="bmi">
-
-<h2>
-
-BMI Calculator
-
-</h2>
-
-<div class="calculator">
-
-<input type="number"
-       id="height"
-       placeholder="Height (cm)">
-
-<input type="number"
-       id="weight"
-       placeholder="Weight (kg)">
-
-<button onclick="calculateBMI()">
-
-Calculate
-
-</button>
-
-<h3 id="result">
-
-Your BMI
-
-</h3>
-
-</div>
-
-</section>
-
-<!-- ========================= -->
-<!-- TRAINERS -->
-<!-- ========================= -->
-
-<section class="trainers"
-         id="trainers">
-
-<h2>
-
-Meet Our Experts
-
-</h2>
-
-<div class="trainer-grid">
-
-<div class="trainer">
-
-<img src="images/trainer1.jpg">
-
-<h3>
-
-Alex Carter
-
-</h3>
-
-<p>
-
-Strength Coach
-
-</p>
-
-</div>
-
-<div class="trainer">
-
-<img src="images/trainer2.jpg">
-
-<h3>
-
-Sarah
-
-</h3>
-
-<p>
-
-Nutrition Coach
-
-</p>
-
-</div>
-
-<div class="trainer">
-
-<img src="images/trainer3.jpg">
-
-<h3>
-
-John
-
-</h3>
-
-<p>
-
-Fitness Expert
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ========================= -->
-<!-- PRICING -->
-<!-- ========================= -->
-
-<section class="pricing"
-         id="pricing">
-
-<h2>
-
-Membership Plans
-
-</h2>
-
-<div class="price-grid">
-
-<div class="price-card">
-
-<h3>
-
-Basic
-
-</h3>
-
-<h1>
-
-$19
-
-</h1>
-
-<ul>
-
-<li>Gym Access</li>
-
-<li>Locker</li>
-
-<li>Cardio</li>
-
-</ul>
-
-<a href="#"
-   class="btn">
-
-Join
-
-</a>
-
-</div>
-
-<div class="price-card active">
-
-<h3>
-
-Pro
-
-</h3>
-
-<h1>
-
-$49
-
-</h1>
-
-<ul>
-
-<li>Everything in Basic</li>
-
-<li>Nutrition</li>
-
-<li>Trainer</li>
-
-</ul>
-
-<a href="#"
-   class="btn">
-
-Join
-
-</a>
-
-</div>
-
-<div class="price-card">
-
-<h3>
-
-Elite
-
-</h3>
-
-<h1>
-
-$99
-
-</h1>
-
-<ul>
-
-<li>All Programs</li>
-
-<li>Diet Plan</li>
-
-<li>24x7 Support</li>
-
-</ul>
-
-<a href="#"
-   class="btn">
-
-Join
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- ========================= -->
-<!-- TESTIMONIALS -->
-<!-- ========================= -->
-
-<section class="testimonials">
-
-<h2>
-
-Success Stories
-
-</h2>
-
-<div class="testimonial">
-
-<p>
-
-★★★★★
-
-"I lost 22kg in just six months thanks to FITX!"
-
-</p>
-
-<h4>
-
-- Michael
-
-</h4>
-
-</div>
-
-</section>
-
-<!-- ========================= -->
-<!-- CONTACT -->
-<!-- ========================= -->
-
-<section class="contact"
-         id="contact">
-
-<h2>
-
-Get In Touch
-
-</h2>
-
-<form>
-
-<input type="text"
-       placeholder="Name">
-
-<input type="email"
-       placeholder="Email">
-
-<textarea
-placeholder="Message"></textarea>
-
-<button>
-
-Send Message
-
-</button>
-
-</form>
-
-</section>
-
-<!-- ========================= -->
-<!-- FOOTER -->
-<!-- ========================= -->
 
 <footer>
-
-<p>
-
-© 2026 FITX Premium Fitness. All Rights Reserved.
-
-</p>
-
+  <div class="display" style="font-size:18px; color: var(--bone);">Vantage Fit</div>
+  <div>© <span id="year"></span> Vantage Fit. Train with proof.</div>
 </footer>
 
-<!-- AOS -->
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  const nav = document.getElementById("nav");
+  window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 24));
 
-<!-- GSAP -->
+  const els = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach((el) => io.observe(el));
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-
-<!-- JS -->
-
-<script src="js/script.js"></script>
-
+  const compare = document.getElementById("compare");
+  compare.addEventListener("mousemove", (e) => {
+    if (e.buttons !== 1) return;
+    const rect = compare.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    compare.style.setProperty("--split", Math.min(96, Math.max(4, pct)) + "%");
+  });
+</script>
 </body>
-
 </html>
